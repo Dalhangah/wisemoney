@@ -250,56 +250,6 @@
                         </div>
                     </div>
 
-                    <fieldset class="border-b border-slate-100 pb-4" aria-describedby="holding-help">
-                        <legend class="text-xs font-semibold text-slate-700 mb-2">거치기간</legend>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label for="holdingYears" class="block text-xs text-slate-600 mb-1">년</label>
-                                <input type="number" id="holdingYears" value="0" min="0" max="50" step="1" class="block w-full px-3 py-2 border border-slate-300 rounded-lg" required>
-                            </div>
-                            <div>
-                                <label for="holdingMonths" class="block text-xs text-slate-600 mb-1">개월</label>
-                                <input type="number" id="holdingMonths" value="0" min="0" max="11" step="1" class="block w-full px-3 py-2 border border-slate-300 rounded-lg" required>
-                            </div>
-                        </div>
-                        <p id="holding-help" class="text-xs text-slate-500 mt-2">납입이 끝난 뒤 추가 납입 없이 같은 금리로 두는 기간입니다. 목돈만 거치하려면 납입 기간을 0년으로 설정하세요.</p>
-                        <p id="duration-error" class="text-xs text-red-700 mt-1" role="alert" hidden>납입 기간과 거치기간을 합쳐 최소 1개월로 설정하세요.</p>
-                    </fieldset>
-
-                    <!-- 초기 적립액 섹션 -->
-                    <div class="border-b border-slate-100 pb-4">
-                        <label for="initialAmount" class="block text-xs font-semibold text-slate-700 mb-1">기존 적립액 (초기 잔액)</label>
-                        <div class="relative">
-                            <input type="number" id="initialAmount" value="0" min="0" step="0.1" class="block w-full pl-3 pr-11 py-2 text-sm border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition-colors" required>
-                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                <span class="text-slate-400 text-xs">만원</span>
-                            </div>
-                        </div>
-
-                        <!-- 기존 이자 별도 입력 토글 -->
-                        <div class="mt-2.5">
-                            <label class="inline-flex items-center cursor-pointer select-none">
-                                <input type="checkbox" id="hasSeparateInterest" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
-                                <span class="ml-2 text-xs font-semibold text-slate-700">기존 적립액 중 이자 별도 입력</span>
-                            </label>
-
-                            <div id="separateInterestWrapper" class="hidden mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200">
-                                <label for="separateInterestAmount" class="block text-[11px] font-medium text-slate-600 mb-1">기존 발생 이자</label>
-                                <div class="relative">
-                                    <input type="number" id="separateInterestAmount" value="0" min="0" step="0.1" class="block w-full pl-3 pr-10 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 bg-white">
-                                    <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
-                                        <span class="text-slate-400 text-xs">만원</span>
-                                    </div>
-                                </div>
-                                <p class="text-[10px] text-slate-400 mt-1">원금과 이자를 분리하여 1년차 계산에 정밀 반영합니다.</p>
-                            </div>
-
-                            <p id="interestIncludedNotice" class="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                                * 미체크 시 전액을 이미 이자가 포함된 기초 원금으로 간주합니다.
-                            </p>
-                        </div>
-                    </div>
-
                     <!-- 월 납부액 및 연이율 -->
                     <div class="space-y-3">
                         <div>
@@ -323,6 +273,60 @@
                         </div>
                     </div>
 
+                    <details id="interest-options" class="rounded-lg border border-slate-200 bg-slate-50">
+                        <summary class="cursor-pointer px-3 py-3 text-sm font-semibold text-slate-700">추가 옵션</summary>
+                        <div class="space-y-4 border-t border-slate-200 px-3 py-3">
+                            <div>
+                                <label for="holdingYears" class="block text-xs font-semibold text-slate-700 mb-1">거치기간 (년)</label>
+                                <input type="number" id="holdingYears" value="0" min="0" max="50" step="1" class="block w-full px-3 py-2 border border-slate-300 rounded-lg" aria-describedby="holding-help" required>
+                                <p id="holding-help" class="text-xs text-slate-500 mt-2">납입이 끝난 뒤 추가 납입 없이 같은 금리로 두는 기간입니다. 목돈만 거치하려면 납입 기간을 0년으로 설정하세요.</p>
+                            </div>
+
+                            <!-- 초기 적립액 섹션 -->
+                            <div class="border-b border-slate-100 pb-4">
+                                <label for="initialAmount" class="block text-xs font-semibold text-slate-700 mb-1">기존 적립액 (초기 잔액)</label>
+                                <div class="relative">
+                                    <input type="number" id="initialAmount" value="0" min="0" step="0.1" class="block w-full pl-3 pr-11 py-2 text-sm border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition-colors" required>
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                        <span class="text-slate-400 text-xs">만원</span>
+                                    </div>
+                                </div>
+
+                                <!-- 기존 이자 별도 입력 토글 -->
+                                <div class="mt-2.5">
+                                    <label class="inline-flex items-center cursor-pointer select-none">
+                                        <input type="checkbox" id="hasSeparateInterest" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                                        <span class="ml-2 text-xs font-semibold text-slate-700">기존 적립액 중 이자 별도 입력</span>
+                                    </label>
+
+                                    <div id="separateInterestWrapper" class="hidden mt-2 p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                        <label for="separateInterestAmount" class="block text-[11px] font-medium text-slate-600 mb-1">기존 발생 이자</label>
+                                        <div class="relative">
+                                            <input type="number" id="separateInterestAmount" value="0" disabled min="0" step="0.1" class="block w-full pl-3 pr-10 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 bg-white">
+                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+                                                <span class="text-slate-400 text-xs">만원</span>
+                                            </div>
+                                        </div>
+                                        <p class="text-[10px] text-slate-400 mt-1">분리 입력 시 위 칸에는 원금만 적으세요. 두 금액을 더해 시작 잔액을 계산합니다.</p>
+                                    </div>
+
+                                    <p id="interestIncludedNotice" class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                                        * 미체크 시 전액을 이미 이자가 포함된 기초 원금으로 간주합니다.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="isTaxExempt" class="w-4 h-4 rounded border-slate-300" aria-describedby="tax-help">
+                                    <span class="text-xs font-semibold text-slate-700">비과세 적용</span>
+                                </label>
+                                <p id="tax-help" class="text-xs text-slate-500 mt-2">기본은 일반과세 15.4%, 선택 시 0%로 가정합니다. 비과세 대상인지 자동으로 판정하지 않습니다.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <p id="duration-error" class="text-xs text-red-700" role="alert" hidden>납입 기간과 거치기간 중 하나를 1년 이상으로 설정하세요.</p>
                     <div class="pt-2">
                         <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg shadow-sm hover:shadow transition-all flex justify-center items-center gap-2 text-sm">
                             <span>🚀</span> 이자 시뮬레이션 실행
@@ -342,7 +346,7 @@
                         당해 단리이자 = ((총적립원금 - 올해 추가납입금) × 연이율) + (월납부액 × 연이율 / 12 × 66)
                     </p>
                     <p>• <strong>기존 원금:</strong> 전년도까지 적립된 누적 원금은 연이율 전체(12개월)가 반영됩니다.</p>
-                    <p>• <strong>거치기간:</strong> 신규 납입액은 0원입니다. 1년 미만 구간은 단리·연복리에 연이율을 개월 수만큼 비례 적용하고, 월복리는 월별로 적용합니다.</p>
+                    <p>• <strong>거치기간:</strong> 신규 납입액은 0원입니다. 단리는 원금에, 복리는 그때까지 쌓인 잔액에 이자를 계산합니다.</p>
                 </div>
             </div>            
 
@@ -368,6 +372,21 @@
         <section id="interest-results" class="flex-1 min-w-0 w-full space-y-6">
             
             <p id="calculated-period" class="text-sm text-slate-700" aria-live="polite"></p>
+
+            <section class="bg-white rounded-2xl p-4 border border-slate-200" aria-labelledby="net-summary-title">
+                <h2 id="net-summary-title" class="text-sm font-bold text-slate-800">세후 만기 예상액</h2>
+                <p id="tax-mode" class="text-xs text-slate-600 mt-1"></p>
+                <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+                    <div><dt class="text-xs text-slate-600">단리</dt><dd id="netSimple" class="font-bold text-slate-800"></dd></div>
+                    <div><dt class="text-xs text-slate-600">연복리</dt><dd id="netAnnual" class="font-bold text-slate-800"></dd></div>
+                    <div><dt class="text-xs text-slate-600">월복리</dt><dd id="netMonthly" class="font-bold text-slate-800"></dd></div>
+                </dl>
+                <p class="text-xs text-slate-500 mt-2">새로 발생한 이자에만 만기 시 한 번 과세한다고 가정합니다. 기존 발생 이자의 세금 및 상품별 과세 시점은 반영하지 않습니다. 아래 카드·그래프·표는 세전 기준입니다.</p>
+                <p class="text-xs text-slate-500 mt-1">일반과세 기준:
+                    <a class="underline" href="https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7703&amp;mi=2291">이자소득세 14%</a> +
+                    <a class="underline" href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031176375">지방소득세 1.4%</a>.
+                </p>
+            </section>
 
             <!-- 상단 요약 카드 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -464,7 +483,7 @@
     <footer class="site-footer">
     <div class="site-shell">
       <div class="site-footer-top"><a class="site-footer-brand" href="../index.html#top">슬기로운금융생활</a><nav class="site-footer-links" aria-label="연락처 및 안내"><a href="../index.html#business-card">전자명함 <span class="footer-status">준비 중</span></a><a href="https://www.instagram.com/wisemoney.toon" target="_blank" rel="noopener noreferrer">인스타그램 ↗<span class="visually-hidden">(새 창)</span></a><a href="mailto:dalhan9art@gmail.com">오류신고 &amp; 제휴문의 <span class="footer-email">dalhan9art@gmail.com</span></a></nav></div>
-      <p class="site-disclaimer">금융정보와 계산 결과는 일반적인 이해를 돕기 위한 참고자료입니다. 특정 금융상품의 가입이나 투자를 권유하지 않으며, 실제 계약조건과 결과는 상품·가입 시점·개인 상황에 따라 달라질 수 있습니다. 이자 계산 결과는 세전 예시이며, 세금·수수료·상품 약관에 따라 실제 수령액과 다를 수 있습니다.</p>
+      <p class="site-disclaimer">금융정보와 계산 결과는 일반적인 이해를 돕기 위한 참고자료입니다. 특정 금융상품의 가입이나 투자를 권유하지 않으며, 실제 계약조건과 결과는 상품·가입 시점·개인 상황에 따라 달라질 수 있습니다. 세전 및 세후 계산은 입력값과 표시된 과세 가정에 따른 예시입니다. 비과세 요건, 세금·수수료·상품 약관에 따라 실제 수령액과 다를 수 있습니다.</p>
       <a class="compliance-link" href="../app/advertising-guidelines.html">금융상품 광고 관련 준수사항 안내 <span aria-hidden="true">→</span></a>
       <p class="compliance-note">관계 법령과 금융광고규제 가이드라인의 주요 확인사항을 안내합니다. 이 안내는 개별 광고의 심의·적법성 확인을 대신하지 않습니다.</p>
       <div class="site-footer-bottom"><span>WISEMONEY · CONTENT TERMINAL</span><a href="#top">처음으로 ↑</a></div>
@@ -502,6 +521,10 @@
             });
 
             const form = document.getElementById('interestForm');
+            const options = document.getElementById('interest-options');
+            form.addEventListener('invalid', (event) => {
+                if (options.contains(event.target)) options.open = true;
+            }, true);
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
                 runSimulation();
@@ -517,17 +540,14 @@
             const wrapper = document.getElementById('separateInterestWrapper');
             const notice = document.getElementById('interestIncludedNotice');
 
-            checkbox.addEventListener('change', () => {
-                if (checkbox.checked) {
-                    wrapper.classList.remove('hidden');
-                    notice.classList.add('hidden');
-                } else {
-                    wrapper.classList.add('hidden');
-                    notice.classList.remove('hidden');
-                    document.getElementById('separateInterestAmount').value = 0;
-                }
-                runSimulation();
-            });
+            const interestInput = document.getElementById('separateInterestAmount');
+            const updateVisibility = () => {
+                wrapper.classList.toggle('hidden', !checkbox.checked);
+                notice.classList.toggle('hidden', checkbox.checked);
+                interestInput.disabled = !checkbox.checked;
+            };
+            checkbox.addEventListener('change', updateVisibility);
+            updateVisibility();
         }
 
         // 2. 사이드 드로어 제어
@@ -603,8 +623,7 @@
         function runSimulation() {
             const currentAge = parseInt(document.getElementById('currentAge').value) || 0;
             const paymentMonths = 12 * Number(document.getElementById('years').value);
-            const holdingMonths = 12 * Number(document.getElementById('holdingYears').value) +
-                Number(document.getElementById('holdingMonths').value);
+            const holdingMonths = 12 * Number(document.getElementById('holdingYears').value);
             const totalMonths = paymentMonths + holdingMonths;
             const durationError = document.getElementById('duration-error');
             durationError.hidden = totalMonths > 0;
@@ -629,13 +648,13 @@
             let runningMonthlyTotal = startingBalance;
 
             for (let month = 0; month < totalMonths; month += 12) {
-                const monthsInPeriod = Math.min(12, totalMonths - month);
+                const monthsInPeriod = 12;
                 const isHolding = month >= paymentMonths;
                 const elapsedMonths = month + monthsInPeriod;
                 const thisYearAge = currentAge + Math.floor(elapsedMonths / 12);
                 const yearlyPayment = isHolding ? 0 : monthlyPmt * 12;
                 const cumulativePrincipal = initialPrincipal + monthlyPmt * Math.min(elapsedMonths, paymentMonths);
-                const periodRate = annualRate * monthsInPeriod / 12;
+                const periodRate = annualRate;
                 const newDepositInterest = isHolding ? 0 : monthlyPmt * monthlyRate * 66;
 
                 // --- [1] 단리 계산 ---
@@ -682,14 +701,29 @@
                 });
             }
 
+            const isTaxExempt = document.getElementById('isTaxExempt').checked;
+            updateTaxSummary(results[results.length - 1], initialInterest, isTaxExempt);
             updateDashboard(results, initialPrincipal, monthlyPmt, paymentMonths, holdingMonths);
         }
 
         // 4. 대시보드 업데이트 (서식 분리 적용)
+        function updateTaxSummary(finalData, initialInterest, isTaxExempt) {
+            const taxRate = isTaxExempt ? 0 : 0.154;
+            document.getElementById('tax-mode').textContent = isTaxExempt ? '비과세 가정 (0%)' : '일반과세 가정 (15.4%)';
+
+            for (const [id, balance] of [
+                ['netSimple', finalData.simpleTotal],
+                ['netAnnual', finalData.annualTotal],
+                ['netMonthly', finalData.monthlyTotal]
+            ]) {
+                const newInterest = Math.max(0, balance - finalData.cumulativePrincipal - initialInterest);
+                const netBalance = balance - newInterest * taxRate;
+                document.getElementById(id).textContent = `${formatDecimal(netBalance / 10000)}만원`;
+            }
+        }
+
         function formatDuration(months) {
-            const years = Math.floor(months / 12);
-            const remainder = months % 12;
-            return [years ? `${years}년` : "", remainder ? `${remainder}개월` : ""].filter(Boolean).join(" ") || "0개월";
+            return `${months / 12}년`;
         }
 
         function updateDashboard(data, initialPrincipal, monthlyPmt, paymentMonths, holdingMonths) {
